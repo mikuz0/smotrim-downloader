@@ -16,29 +16,30 @@ public class SettingsDialog : Dialog {
         set_border_width(12);
         
         var content = get_content_area();
-        content.spacing = 12;
+        content.set_spacing(12);
+        content.set_visible(true);
         
         // Папка загрузок
-        var folder_box = create_file_chooser_row("Папка загрузок:", settings.download_folder, true);
-        download_folder_entry = (Entry)folder_box.get_children().nth_data(1);
-        content.pack_start(folder_box, false, false, 0);
+        var folder_box = create_row("Папка загрузок:", settings.download_folder, true);
+        download_folder_entry = folder_box.entry;
+        content.pack_start(folder_box.box, false, false, 0);
         
         // yt-dlp
-        var ytdlp_box = create_file_chooser_row("yt-dlp:", settings.ytdlp_path, false);
-        ytdlp_entry = (Entry)ytdlp_box.get_children().nth_data(1);
-        content.pack_start(ytdlp_box, false, false, 0);
+        var ytdlp_box = create_row("yt-dlp:", settings.ytdlp_path, false);
+        ytdlp_entry = ytdlp_box.entry;
+        content.pack_start(ytdlp_box.box, false, false, 0);
         
         // ffmpeg
-        var ffmpeg_box = create_file_chooser_row("ffmpeg:", settings.ffmpeg_path, false);
-        ffmpeg_entry = (Entry)ffmpeg_box.get_children().nth_data(1);
-        content.pack_start(ffmpeg_box, false, false, 0);
+        var ffmpeg_box = create_row("ffmpeg:", settings.ffmpeg_path, false);
+        ffmpeg_entry = ffmpeg_box.entry;
+        content.pack_start(ffmpeg_box.box, false, false, 0);
         
         // Кнопки
         var button_box = new Box(Orientation.HORIZONTAL, 6);
         button_box.halign = Align.END;
         
         var cancel_btn = new Button.with_label("Отмена");
-        cancel_btn.clicked.connect(() => { destroy(); });
+        cancel_btn.clicked.connect(() => { response(ResponseType.CANCEL); });
         button_box.pack_start(cancel_btn, false, false, 0);
         
         var save_btn = new Button.with_label("Сохранить");
@@ -51,7 +52,12 @@ public class SettingsDialog : Dialog {
         show_all();
     }
     
-    private Box create_file_chooser_row(string label_text, string current_path, bool is_folder) {
+    private class RowBox : Object {
+        public Box box;
+        public Entry entry;
+    }
+    
+    private RowBox create_row(string label_text, string current_path, bool is_folder) {
         var hbox = new Box(Orientation.HORIZONTAL, 6);
         hbox.hexpand = true;
         
@@ -85,7 +91,10 @@ public class SettingsDialog : Dialog {
         });
         hbox.pack_start(browse_btn, false, false, 0);
         
-        return hbox;
+        var row = new RowBox();
+        row.box = hbox;
+        row.entry = entry;
+        return row;
     }
     
     private void on_save() {
@@ -116,6 +125,6 @@ public class SettingsDialog : Dialog {
             msg.destroy();
         }
         
-        destroy();
+        response(ResponseType.ACCEPT);
     }
 }

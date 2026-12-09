@@ -120,8 +120,13 @@ public class Settings : Object {
     }
     
     private string get_default_download_folder() {
+        string video_dir = Environment.get_user_special_dir(UserDirectory.VIDEOS);
+        if (video_dir != null && video_dir != "") {
+            return Path.build_filename(video_dir, "Smotrim");
+        }
+        // Fallback на домашнюю директорию
         string home = Environment.get_home_dir();
-        return Path.build_filename(home, "Видео", "Smotrim");
+        return Path.build_filename(home, "Smotrim");
     }
     
     public void ensure_download_folder_exists() {

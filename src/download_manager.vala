@@ -63,6 +63,7 @@ public class DownloadManager : Object {
         if (active_download == row) {
             active_download = null;
             is_downloading = false;
+            start_next();
         } else {
             pending_queue.remove(row);
         }

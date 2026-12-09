@@ -9,6 +9,7 @@ public class MainWindow : Gtk.ApplicationWindow {
     private DownloadManager download_manager;
     private Settings settings;
     private Label stats_label;
+    private Box vbox;
     
     public MainWindow(Gtk.Application app) {
         Object(application: app);
@@ -70,18 +71,15 @@ public class MainWindow : Gtk.ApplicationWindow {
         var provider = new CssProvider();
         try {
             provider.load_from_data(css, -1);
-            Gtk.StyleContext.add_provider_for_screen(
-                Gdk.Screen.get_default(),
-                provider,
-                Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
-            );
+            var context = vbox.get_style_context();
+            context.add_provider(provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
         } catch (Error e) {
             stderr.printf("CSS loading error: %s\n", e.message);
         }
     }
     
     private void create_widgets() {
-        var vbox = new Box(Orientation.VERTICAL, 0);
+        vbox = new Box(Orientation.VERTICAL, 0);
         add(vbox);
         
         var toolbar = create_toolbar();
