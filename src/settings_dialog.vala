@@ -39,7 +39,7 @@ public class SettingsDialog : Dialog {
         button_box.halign = Align.END;
         
         var cancel_btn = new Button.with_label("Отмена");
-        cancel_btn.clicked.connect(() => { response(ResponseType.CANCEL); });
+        cancel_btn.clicked.connect(() => { destroy(); });
         button_box.pack_start(cancel_btn, false, false, 0);
         
         var save_btn = new Button.with_label("Сохранить");

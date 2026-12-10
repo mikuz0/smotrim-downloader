@@ -1,0 +1,300 @@
+ dpkg-buildpackage -us -uc -ui -b
+dpkg-buildpackage: инфо: пакет исходного кода smotrim-downloader
+dpkg-buildpackage: инфо: версия исходного кода 0.1.0-1
+dpkg-buildpackage: инфо: дистрибутив исходного кода unstable
+dpkg-buildpackage: инфо: исходный код изменён Your Name <email@example.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: инфо: архитектура узла amd64
+ debian/rules clean
+dh clean --buildsystem=meson --builddirectory=builddir
+   dh_auto_clean -O--buildsystem=meson -O--builddirectory=builddir
+   dh_autoreconf_clean -O--buildsystem=meson -O--builddirectory=builddir
+   dh_clean -O--buildsystem=meson -O--builddirectory=builddir
+ debian/rules binary
+dh binary --buildsystem=meson --builddirectory=builddir
+   dh_update_autotools_config -O--buildsystem=meson -O--builddirectory=builddir
+   dh_autoreconf -O--buildsystem=meson -O--builddirectory=builddir
+   dh_auto_configure -O--buildsystem=meson -O--builddirectory=builddir
+	cd builddir && DEB_PYTHON_INSTALL_LAYOUT=deb LC_ALL=C.UTF-8 meson setup .. --wrap-mode=nodownload --buildtype=plain --prefix=/usr --sysconfdir=/etc --localstatedir=/var --libdir=lib/x86_64-linux-gnu -Dpython.bytecompile=-1
+The Meson build system
+Version: 1.10.1
+Source dir: /home/mikuz/soft/src/smotrim-downloader
+Build dir: /home/mikuz/soft/src/smotrim-downloader/builddir
+Build type: native build
+Project name: smotrim-downloader
+Project version: 0.1.0
+C compiler for the host machine: cc (gcc 15.2.0 "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+C linker for the host machine: cc ld.bfd 2.46
+Vala compiler for the host machine: valac (valac 0.56.18)
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Found pkg-config: YES (/usr/bin/pkg-config) 2.5.1
+Run-time dependency gtk+-3.0 found: YES 3.24.52
+Run-time dependency glib-2.0 found: YES 2.88.0
+Build targets in project: 1
+
+smotrim-downloader 0.1.0
+
+  User defined options
+    buildtype         : plain
+    libdir            : lib/x86_64-linux-gnu
+    localstatedir     : /var
+    prefix            : /usr
+    python.bytecompile: -1
+    sysconfdir        : /etc
+    wrap_mode         : nodownload
+
+Found ninja-1.13.2 at /usr/bin/ninja
+Generating targets:   0%|          | 0/1 eta ?                                              Writing build.ninja:   0%|          | 0/35 eta ?                                                   dh_auto_build -O--buildsystem=meson -O--builddirectory=builddir
+	cd builddir && LC_ALL=C.UTF-8 ninja -j12 -v
+[1/9] valac --depfile src/smotrim-downloader.depfile -C --pkg glib-2.0 --pkg gtk+-3.0 --target-glib 2.50 --color=always --directory src/smotrim-downloader.p --basedir ../src --pkg=posix ../src/main.vala ../src/application.vala ../src/main_window.vala ../src/download_row.vala ../src/download_manager.vala ../src/settings.vala ../src/settings_dialog.vala
+../src/download_row.vala:207.20-207.66: warning: unhandled error `GLib.ConvertError'
+  207 |             while (channel.read_line(out line, out term_pos, null) == IOStatus.NORMAL) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                      
+../src/download_row.vala:207.20-207.66: warning: unhandled error `GLib.IOChannelError'
+  207 |             while (channel.read_line(out line, out term_pos, null) == IOStatus.NORMAL) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                      
+Compilation succeeded - 2 warning(s)
+[2/9] cc -Isrc/smotrim-downloader.p -Isrc -I../src -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/home/mikuz/soft/src/smotrim-downloader=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/home/mikuz/soft/src/smotrim-downloader=/usr/src/smotrim-downloader-0.1.0-1 -Wdate-time -D_FORTIFY_SOURCE=3 -pthread -MD -MQ src/smotrim-downloader.p/meson-generated_settings.c.o -MF src/smotrim-downloader.p/meson-generated_settings.c.o.d -o src/smotrim-downloader.p/meson-generated_settings.c.o -c src/smotrim-downloader.p/settings.c
+src/smotrim-downloader.p/settings.c: In function ‘settings_find_in_path’:
+src/smotrim-downloader.p/settings.c:239:22: warning: unused variable ‘_p_collection_size_’ [-Wunused-variable]
+  239 |                 gint _p_collection_size_ = 0;
+      |                      ^~~~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/settings.c:211:14: warning: variable ‘_paths_size_’ set but not used [-Wunused-but-set-variable]
+  211 |         gint _paths_size_;
+      |              ^~~~~~~~~~~~
+src/smotrim-downloader.p/settings.c: In function ‘settings_check_ytdlp’:
+src/smotrim-downloader.p/settings.c:612:22: warning: variable ‘_tmp5__length1’ set but not used [-Wunused-but-set-variable]
+  612 |                 gint _tmp5__length1;
+      |                      ^~~~~~~~~~~~~~
+src/smotrim-downloader.p/settings.c:610:22: warning: variable ‘_argv_size_’ set but not used [-Wunused-but-set-variable]
+  610 |                 gint _argv_size_;
+      |                      ^~~~~~~~~~~
+src/smotrim-downloader.p/settings.c: In function ‘settings_check_ffmpeg’:
+src/smotrim-downloader.p/settings.c:675:22: warning: variable ‘_tmp5__length1’ set but not used [-Wunused-but-set-variable]
+  675 |                 gint _tmp5__length1;
+      |                      ^~~~~~~~~~~~~~
+src/smotrim-downloader.p/settings.c:673:22: warning: variable ‘_argv_size_’ set but not used [-Wunused-but-set-variable]
+  673 |                 gint _argv_size_;
+      |                      ^~~~~~~~~~~
+In file included from /usr/include/glib-2.0/glib/gthread.h:34,
+                 from /usr/include/glib-2.0/glib/gasyncqueue.h:34,
+                 from /usr/include/glib-2.0/glib.h:34,
+                 from /usr/include/glib-2.0/gobject/gbinding.h:30,
+                 from /usr/include/glib-2.0/glib-object.h:24,
+                 from src/smotrim-downloader.p/settings.c:4:
+src/smotrim-downloader.p/settings.c: In function ‘settings_get_type’:
+/usr/include/glib-2.0/glib/gatomic.h:131:5: warning: argument 2 of ‘__atomic_load’ discards ‘volatile’ qualifier [-Wdiscarded-qualifiers]
+  131 |     __atomic_load (gapg_temp_atomic, &gapg_temp_newval, __ATOMIC_SEQ_CST); \
+      |     ^~~~~~~~~~~~~
+/usr/include/glib-2.0/glib/gthread.h:274:7: note: in expansion of macro ‘g_atomic_pointer_get’
+  274 |     (!g_atomic_pointer_get (location) &&                             \
+      |       ^~~~~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/settings.c:837:13: note: in expansion of macro ‘g_once_init_enter’
+  837 |         if (g_once_init_enter (&settings_type_id__once)) {
+      |             ^~~~~~~~~~~~~~~~~
+[3/9] cc -Isrc/smotrim-downloader.p -Isrc -I../src -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/home/mikuz/soft/src/smotrim-downloader=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/home/mikuz/soft/src/smotrim-downloader=/usr/src/smotrim-downloader-0.1.0-1 -Wdate-time -D_FORTIFY_SOURCE=3 -pthread -MD -MQ src/smotrim-downloader.p/meson-generated_application.c.o -MF src/smotrim-downloader.p/meson-generated_application.c.o.d -o src/smotrim-downloader.p/meson-generated_application.c.o -c src/smotrim-downloader.p/application.c
+In file included from /usr/include/glib-2.0/glib/gthread.h:34,
+                 from /usr/include/glib-2.0/glib/gasyncqueue.h:34,
+                 from /usr/include/glib-2.0/glib.h:34,
+                 from /usr/include/gtk-3.0/gdk/gdkconfig.h:8,
+                 from /usr/include/gtk-3.0/gdk/gdk.h:30,
+                 from /usr/include/gtk-3.0/gtk/gtk.h:30,
+                 from src/smotrim-downloader.p/application.c:4:
+src/smotrim-downloader.p/application.c: In function ‘smotrim_downloader_get_type’:
+/usr/include/glib-2.0/glib/gatomic.h:131:5: warning: argument 2 of ‘__atomic_load’ discards ‘volatile’ qualifier [-Wdiscarded-qualifiers]
+  131 |     __atomic_load (gapg_temp_atomic, &gapg_temp_newval, __ATOMIC_SEQ_CST); \
+      |     ^~~~~~~~~~~~~
+/usr/include/glib-2.0/glib/gthread.h:274:7: note: in expansion of macro ‘g_atomic_pointer_get’
+  274 |     (!g_atomic_pointer_get (location) &&                             \
+      |       ^~~~~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/application.c:165:13: note: in expansion of macro ‘g_once_init_enter’
+  165 |         if (g_once_init_enter (&smotrim_downloader_type_id__once)) {
+      |             ^~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/application.c: At top level:
+src/smotrim-downloader.p/application.c:51:20: warning: ‘smotrim_downloader_properties’ defined but not used [-Wunused-variable]
+   51 | static GParamSpec* smotrim_downloader_properties[SMOTRIM_DOWNLOADER_NUM_PROPERTIES];
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[4/9] cc -Isrc/smotrim-downloader.p -Isrc -I../src -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/home/mikuz/soft/src/smotrim-downloader=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/home/mikuz/soft/src/smotrim-downloader=/usr/src/smotrim-downloader-0.1.0-1 -Wdate-time -D_FORTIFY_SOURCE=3 -pthread -MD -MQ src/smotrim-downloader.p/meson-generated_main.c.o -MF src/smotrim-downloader.p/meson-generated_main.c.o.d -o src/smotrim-downloader.p/meson-generated_main.c.o -c src/smotrim-downloader.p/main.c
+[5/9] cc -Isrc/smotrim-downloader.p -Isrc -I../src -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/home/mikuz/soft/src/smotrim-downloader=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/home/mikuz/soft/src/smotrim-downloader=/usr/src/smotrim-downloader-0.1.0-1 -Wdate-time -D_FORTIFY_SOURCE=3 -pthread -MD -MQ src/smotrim-downloader.p/meson-generated_settings_dialog.c.o -MF src/smotrim-downloader.p/meson-generated_settings_dialog.c.o.d -o src/smotrim-downloader.p/meson-generated_settings_dialog.c.o -c src/smotrim-downloader.p/settings_dialog.c
+src/smotrim-downloader.p/settings_dialog.c: In function ‘settings_dialog_construct’:
+src/smotrim-downloader.p/settings_dialog.c:261:16: warning: assignment to ‘GtkBox *’ {aka ‘struct _GtkBox *’} from incompatible pointer type ‘GtkWidget *’ {aka ‘struct _GtkWidget *’} [-Wincompatible-pointer-types]
+  261 |         _tmp2_ = gtk_dialog_get_content_area ((GtkDialog*) self);
+      |                ^
+In file included from /usr/include/glib-2.0/glib/gthread.h:34,
+                 from /usr/include/glib-2.0/glib/gasyncqueue.h:34,
+                 from /usr/include/glib-2.0/glib.h:34,
+                 from /usr/include/gtk-3.0/gdk/gdkconfig.h:8,
+                 from /usr/include/gtk-3.0/gdk/gdk.h:30,
+                 from /usr/include/gtk-3.0/gtk/gtk.h:30,
+                 from src/smotrim-downloader.p/settings_dialog.c:4:
+src/smotrim-downloader.p/settings_dialog.c: In function ‘settings_dialog_row_box_get_type’:
+/usr/include/glib-2.0/glib/gatomic.h:131:5: warning: argument 2 of ‘__atomic_load’ discards ‘volatile’ qualifier [-Wdiscarded-qualifiers]
+  131 |     __atomic_load (gapg_temp_atomic, &gapg_temp_newval, __ATOMIC_SEQ_CST); \
+      |     ^~~~~~~~~~~~~
+/usr/include/glib-2.0/glib/gthread.h:274:7: note: in expansion of macro ‘g_atomic_pointer_get’
+  274 |     (!g_atomic_pointer_get (location) &&                             \
+      |       ^~~~~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/settings_dialog.c:647:13: note: in expansion of macro ‘g_once_init_enter’
+  647 |         if (g_once_init_enter (&settings_dialog_row_box_type_id__once)) {
+      |             ^~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/settings_dialog.c: In function ‘settings_dialog_get_type’:
+/usr/include/glib-2.0/glib/gatomic.h:131:5: warning: argument 2 of ‘__atomic_load’ discards ‘volatile’ qualifier [-Wdiscarded-qualifiers]
+  131 |     __atomic_load (gapg_temp_atomic, &gapg_temp_newval, __ATOMIC_SEQ_CST); \
+      |     ^~~~~~~~~~~~~
+/usr/include/glib-2.0/glib/gthread.h:274:7: note: in expansion of macro ‘g_atomic_pointer_get’
+  274 |     (!g_atomic_pointer_get (location) &&                             \
+      |       ^~~~~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/settings_dialog.c:698:13: note: in expansion of macro ‘g_once_init_enter’
+  698 |         if (g_once_init_enter (&settings_dialog_type_id__once)) {
+      |             ^~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/settings_dialog.c: At top level:
+src/smotrim-downloader.p/settings_dialog.c:84:20: warning: ‘settings_dialog_row_box_properties’ defined but not used [-Wunused-variable]
+   84 | static GParamSpec* settings_dialog_row_box_properties[SETTINGS_DIALOG_ROW_BOX_NUM_PROPERTIES];
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/settings_dialog.c:65:20: warning: ‘settings_dialog_properties’ defined but not used [-Wunused-variable]
+   65 | static GParamSpec* settings_dialog_properties[SETTINGS_DIALOG_NUM_PROPERTIES];
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~
+[6/9] cc -Isrc/smotrim-downloader.p -Isrc -I../src -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/home/mikuz/soft/src/smotrim-downloader=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/home/mikuz/soft/src/smotrim-downloader=/usr/src/smotrim-downloader-0.1.0-1 -Wdate-time -D_FORTIFY_SOURCE=3 -pthread -MD -MQ src/smotrim-downloader.p/meson-generated_download_manager.c.o -MF src/smotrim-downloader.p/meson-generated_download_manager.c.o.d -o src/smotrim-downloader.p/meson-generated_download_manager.c.o -c src/smotrim-downloader.p/download_manager.c
+src/smotrim-downloader.p/download_manager.c: In function ‘vala_g_list_remove_full’:
+src/smotrim-downloader.p/download_manager.c:327:31: warning: passing argument 1 of ‘func’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  327 |                         func (_tmp6_);
+      |                               ^~~~~~
+src/smotrim-downloader.p/download_manager.c:327:31: note: expected ‘gpointer’ {aka ‘void *’} but argument is of type ‘gconstpointer’ {aka ‘const void *’}
+In file included from /usr/include/glib-2.0/glib/gthread.h:34,
+                 from /usr/include/glib-2.0/glib/gasyncqueue.h:34,
+                 from /usr/include/glib-2.0/glib.h:34,
+                 from /usr/include/glib-2.0/gobject/gbinding.h:30,
+                 from /usr/include/glib-2.0/glib-object.h:24,
+                 from src/smotrim-downloader.p/download_manager.c:4:
+src/smotrim-downloader.p/download_manager.c: In function ‘download_manager_get_type’:
+/usr/include/glib-2.0/glib/gatomic.h:131:5: warning: argument 2 of ‘__atomic_load’ discards ‘volatile’ qualifier [-Wdiscarded-qualifiers]
+  131 |     __atomic_load (gapg_temp_atomic, &gapg_temp_newval, __ATOMIC_SEQ_CST); \
+      |     ^~~~~~~~~~~~~
+/usr/include/glib-2.0/glib/gthread.h:274:7: note: in expansion of macro ‘g_atomic_pointer_get’
+  274 |     (!g_atomic_pointer_get (location) &&                             \
+      |       ^~~~~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/download_manager.c:696:13: note: in expansion of macro ‘g_once_init_enter’
+  696 |         if (g_once_init_enter (&download_manager_type_id__once)) {
+      |             ^~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/download_manager.c: At top level:
+src/smotrim-downloader.p/download_manager.c:53:20: warning: ‘download_manager_properties’ defined but not used [-Wunused-variable]
+   53 | static GParamSpec* download_manager_properties[DOWNLOAD_MANAGER_NUM_PROPERTIES];
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+[7/9] cc -Isrc/smotrim-downloader.p -Isrc -I../src -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/home/mikuz/soft/src/smotrim-downloader=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/home/mikuz/soft/src/smotrim-downloader=/usr/src/smotrim-downloader-0.1.0-1 -Wdate-time -D_FORTIFY_SOURCE=3 -pthread -MD -MQ src/smotrim-downloader.p/meson-generated_main_window.c.o -MF src/smotrim-downloader.p/meson-generated_main_window.c.o.d -o src/smotrim-downloader.p/meson-generated_main_window.c.o -c src/smotrim-downloader.p/main_window.c
+In file included from /usr/include/glib-2.0/glib/gthread.h:34,
+                 from /usr/include/glib-2.0/glib/gasyncqueue.h:34,
+                 from /usr/include/glib-2.0/glib.h:34,
+                 from /usr/include/gtk-3.0/gdk/gdkconfig.h:8,
+                 from /usr/include/gtk-3.0/gdk/gdk.h:30,
+                 from /usr/include/gtk-3.0/gtk/gtk.h:30,
+                 from src/smotrim-downloader.p/main_window.c:4:
+src/smotrim-downloader.p/main_window.c: In function ‘main_window_get_type’:
+/usr/include/glib-2.0/glib/gatomic.h:131:5: warning: argument 2 of ‘__atomic_load’ discards ‘volatile’ qualifier [-Wdiscarded-qualifiers]
+  131 |     __atomic_load (gapg_temp_atomic, &gapg_temp_newval, __ATOMIC_SEQ_CST); \
+      |     ^~~~~~~~~~~~~
+/usr/include/glib-2.0/glib/gthread.h:274:7: note: in expansion of macro ‘g_atomic_pointer_get’
+  274 |     (!g_atomic_pointer_get (location) &&                             \
+      |       ^~~~~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/main_window.c:1267:13: note: in expansion of macro ‘g_once_init_enter’
+ 1267 |         if (g_once_init_enter (&main_window_type_id__once)) {
+      |             ^~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/main_window.c: At top level:
+src/smotrim-downloader.p/main_window.c:67:20: warning: ‘main_window_properties’ defined but not used [-Wunused-variable]
+   67 | static GParamSpec* main_window_properties[MAIN_WINDOW_NUM_PROPERTIES];
+      |                    ^~~~~~~~~~~~~~~~~~~~~~
+[8/9] cc -Isrc/smotrim-downloader.p -Isrc -I../src -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/home/mikuz/soft/src/smotrim-downloader=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/home/mikuz/soft/src/smotrim-downloader=/usr/src/smotrim-downloader-0.1.0-1 -Wdate-time -D_FORTIFY_SOURCE=3 -pthread -MD -MQ src/smotrim-downloader.p/meson-generated_download_row.c.o -MF src/smotrim-downloader.p/meson-generated_download_row.c.o.d -o src/smotrim-downloader.p/meson-generated_download_row.c.o -c src/smotrim-downloader.p/download_row.c
+src/smotrim-downloader.p/download_row.c: In function ‘download_row_get_video_info’:
+src/smotrim-downloader.p/download_row.c:824:30: warning: unused variable ‘_l_collection_size_’ [-Wunused-variable]
+  824 |                         gint _l_collection_size_ = 0;
+      |                              ^~~~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/download_row.c:727:22: warning: variable ‘status’ set but not used [-Wunused-but-set-variable]
+  727 |                 gint status = 0;
+      |                      ^~~~~~
+src/smotrim-downloader.p/download_row.c:724:22: warning: variable ‘_lines_size_’ set but not used [-Wunused-but-set-variable]
+  724 |                 gint _lines_size_;
+      |                      ^~~~~~~~~~~~
+src/smotrim-downloader.p/download_row.c:718:23: warning: variable ‘term_pos’ set but not used [-Wunused-but-set-variable]
+  718 |                 gsize term_pos = 0UL;
+      |                       ^~~~~~~~
+src/smotrim-downloader.p/download_row.c:710:22: warning: variable ‘_tmp13__length1’ set but not used [-Wunused-but-set-variable]
+  710 |                 gint _tmp13__length1;
+      |                      ^~~~~~~~~~~~~~~
+src/smotrim-downloader.p/download_row.c:676:14: warning: variable ‘_argv_size_’ set but not used [-Wunused-but-set-variable]
+  676 |         gint _argv_size_;
+      |              ^~~~~~~~~~~
+src/smotrim-downloader.p/download_row.c: In function ‘download_row_start_ffmpeg_download’:
+src/smotrim-downloader.p/download_row.c:1107:14: warning: variable ‘_argv_size_’ set but not used [-Wunused-but-set-variable]
+ 1107 |         gint _argv_size_;
+      |              ^~~~~~~~~~~
+In file included from /usr/include/glib-2.0/glib/gthread.h:34,
+                 from /usr/include/glib-2.0/glib/gasyncqueue.h:34,
+                 from /usr/include/glib-2.0/glib.h:34,
+                 from /usr/include/gtk-3.0/gdk/gdkconfig.h:8,
+                 from /usr/include/gtk-3.0/gdk/gdk.h:30,
+                 from /usr/include/gtk-3.0/gtk/gtk.h:30,
+                 from src/smotrim-downloader.p/download_row.c:4:
+src/smotrim-downloader.p/download_row.c: In function ‘download_row_get_type’:
+/usr/include/glib-2.0/glib/gatomic.h:131:5: warning: argument 2 of ‘__atomic_load’ discards ‘volatile’ qualifier [-Wdiscarded-qualifiers]
+  131 |     __atomic_load (gapg_temp_atomic, &gapg_temp_newval, __ATOMIC_SEQ_CST); \
+      |     ^~~~~~~~~~~~~
+/usr/include/glib-2.0/glib/gthread.h:274:7: note: in expansion of macro ‘g_atomic_pointer_get’
+  274 |     (!g_atomic_pointer_get (location) &&                             \
+      |       ^~~~~~~~~~~~~~~~~~~~
+src/smotrim-downloader.p/download_row.c:1553:13: note: in expansion of macro ‘g_once_init_enter’
+ 1553 |         if (g_once_init_enter (&download_row_type_id__once)) {
+      |             ^~~~~~~~~~~~~~~~~
+[9/9] cc  -o src/smotrim-downloader src/smotrim-downloader.p/meson-generated_main.c.o src/smotrim-downloader.p/meson-generated_application.c.o src/smotrim-downloader.p/meson-generated_main_window.c.o src/smotrim-downloader.p/meson-generated_download_row.c.o src/smotrim-downloader.p/meson-generated_download_manager.c.o src/smotrim-downloader.p/meson-generated_settings.c.o src/smotrim-downloader.p/meson-generated_settings_dialog.c.o -Wl,--as-needed -Wl,--no-undefined -Wl,-Bsymbolic-functions -Wl,--package-metadata=%7B%22type%22:%22deb%22%2C%22os%22:%22ubuntu%22%2C%22name%22:%22smotrim-downloader%22%2C%22version%22:%220.1.0-1%22%2C%22architecture%22:%22amd64%22%7D -flto=auto -ffat-lto-objects -Wl,-z,relro -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/home/mikuz/soft/src/smotrim-downloader=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/home/mikuz/soft/src/smotrim-downloader=/usr/src/smotrim-downloader-0.1.0-1 -Wdate-time -D_FORTIFY_SOURCE=3 -Wl,--start-group /usr/lib/x86_64-linux-gnu/libgtk-3.so /usr/lib/x86_64-linux-gnu/libgdk-3.so /usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so /usr/lib/x86_64-linux-gnu/libcairo-gobject.so /usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so /usr/lib/x86_64-linux-gnu/libatk-1.0.so /usr/lib/x86_64-linux-gnu/libpango-1.0.so /usr/lib/x86_64-linux-gnu/libcairo.so /usr/lib/x86_64-linux-gnu/libharfbuzz.so /usr/lib/x86_64-linux-gnu/libgio-2.0.so /usr/lib/x86_64-linux-gnu/libgobject-2.0.so /usr/lib/x86_64-linux-gnu/libglib-2.0.so /usr/lib/x86_64-linux-gnu/libz.so -Wl,--end-group
+   dh_auto_test -O--buildsystem=meson -O--builddirectory=builddir
+	cd builddir && DEB_PYTHON_INSTALL_LAYOUT=deb LC_ALL=C.UTF-8 MESON_TESTTHREADS=12 meson test --verbose
+No tests defined.
+   create-stamp debian/debhelper-build-stamp
+   dh_testroot -O--buildsystem=meson -O--builddirectory=builddir
+   dh_prep -O--buildsystem=meson -O--builddirectory=builddir
+   debian/rules override_dh_auto_install
+make[1]: вход в каталог «/home/mikuz/soft/src/smotrim-downloader»
+dh_auto_install --destdir=debian/tmp
+	cd builddir && DESTDIR=/home/mikuz/soft/src/smotrim-downloader/debian/tmp LC_ALL=C.UTF-8 ninja install
+[0/1] Installing files
+Installing src/smotrim-downloader to /home/mikuz/soft/src/smotrim-downloader/debian/tmp/usr/bin
+Installing /home/mikuz/soft/src/smotrim-downloader/data/smotrim-downloader.desktop to /home/mikuz/soft/src/smotrim-downloader/debian/tmp/usr/share/applications
+Installing /home/mikuz/soft/src/smotrim-downloader/data/icons/smotrim-downloader.svg to /home/mikuz/soft/src/smotrim-downloader/debian/tmp/usr/share/icons/hicolor/scalable/apps
+make[1]: выход из каталога «/home/mikuz/soft/src/smotrim-downloader»
+   debian/rules override_dh_install
+make[1]: вход в каталог «/home/mikuz/soft/src/smotrim-downloader»
+dh_install --sourcedir=debian/tmp
+make[1]: выход из каталога «/home/mikuz/soft/src/smotrim-downloader»
+   dh_installdocs -O--buildsystem=meson -O--builddirectory=builddir
+   dh_installchangelogs -O--buildsystem=meson -O--builddirectory=builddir
+   dh_installsystemduser -O--buildsystem=meson -O--builddirectory=builddir
+   dh_icons -O--buildsystem=meson -O--builddirectory=builddir
+   dh_perl -O--buildsystem=meson -O--builddirectory=builddir
+   dh_link -O--buildsystem=meson -O--builddirectory=builddir
+   dh_strip_nondeterminism -O--buildsystem=meson -O--builddirectory=builddir
+   dh_compress -O--buildsystem=meson -O--builddirectory=builddir
+   dh_fixperms -O--buildsystem=meson -O--builddirectory=builddir
+   dh_missing -O--buildsystem=meson -O--builddirectory=builddir
+   dh_dwz -a -O--buildsystem=meson -O--builddirectory=builddir
+   dh_strip -a -O--buildsystem=meson -O--builddirectory=builddir
+6f8de8192fd19ffd8f85bd23bd3d0d1e9b0e05b7
+   dh_makeshlibs -a -O--buildsystem=meson -O--builddirectory=builddir
+   dh_shlibdeps -a -O--buildsystem=meson -O--builddirectory=builddir
+   dh_installdeb -O--buildsystem=meson -O--builddirectory=builddir
+   dh_gencontrol -O--buildsystem=meson -O--builddirectory=builddir
+   dh_md5sums -O--buildsystem=meson -O--builddirectory=builddir
+   dh_builddeb -O--buildsystem=meson -O--builddirectory=builddir
+dpkg-deb: сборка пакета «smotrim-downloader» в «../smotrim-downloader_0.1.0-1_amd64.deb».
+dpkg-deb: сборка пакета «smotrim-downloader-dbgsym» в «debian/.debhelper/scratch-space/build-smotrim-downloader/smotrim-downloader-dbgsym_0.1.0-1_amd64.deb».
+	Renaming smotrim-downloader-dbgsym_0.1.0-1_amd64.deb to smotrim-downloader-dbgsym_0.1.0-1_amd64.ddeb
+ dpkg-genbuildinfo --build=binary -O../smotrim-downloader_0.1.0-1_amd64.buildinfo
+ dpkg-genchanges --build=binary -O../smotrim-downloader_0.1.0-1_amd64.changes
+dpkg-genchanges: инфо: закачка только двоичных пакетов (без пакетов исходного кода)
+ dpkg-source --after-build .
+dpkg-buildpackage: инфо: закачка только двоичных пакетов (без пакетов исходного кода)
+Now running lintian smotrim-downloader_0.1.0-1_amd64.changes ...
+E: smotrim-downloader changes: bad-distribution-in-changes-file unstable
+E: smotrim-downloader: copyright-not-using-common-license-for-gpl
+W: smotrim-downloader: debian-changelog-has-wrong-day-of-week 2026-03-24 was a Tuesday [usr/share/doc/smotrim-downloader/changelog.Debian.gz:1]
+W: smotrim-downloader: initial-upload-closes-no-bugs [usr/share/doc/smotrim-downloader/changelog.Debian.gz:1]
+W: smotrim-downloader: no-manual-page [usr/bin/smotrim-downloader]
+Finished running lintian.

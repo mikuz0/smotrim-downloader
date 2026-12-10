@@ -109,6 +109,17 @@ public class MainWindow : Gtk.ApplicationWindow {
         url_entry.placeholder_text = "Введите URL видео...";
         url_entry.hexpand = true;
         url_entry.activate.connect(on_add_clicked);
+        url_entry.key_press_event.connect((event) => {
+            if (event.keyval == Gdk.Key.v && event.state == Gdk.ModifierType.CONTROL_MASK) {
+                url_entry.paste_clipboard();
+                return true;
+            }
+            if (event.keyval == Gdk.Key.a && event.state == Gdk.ModifierType.CONTROL_MASK) {
+                url_entry.select_region(0, -1);
+                return true;
+            }
+            return false;
+        });
         toolbar.pack_start(url_entry, true, true, 0);
         
         var add_btn = new Button.with_label("Добавить");
@@ -246,13 +257,15 @@ public class MainWindow : Gtk.ApplicationWindow {
     
     private void on_settings_clicked() {
         var dialog = new SettingsDialog(this, settings, download_manager);
-        dialog.run();
+        int response = dialog.run();
         
-        // Обновляем пути в менеджере
-        download_manager.set_ytdlp_path(settings.ytdlp_path);
-        download_manager.set_ffmpeg_path(settings.ffmpeg_path);
-        
-        status_label.label = @"Папка: $(settings.download_folder)";
+        if (response == ResponseType.ACCEPT) {
+            // Обновляем пути в менеджере только при нажатии "Сохранить"
+            download_manager.set_ytdlp_path(settings.ytdlp_path);
+            download_manager.set_ffmpeg_path(settings.ffmpeg_path);
+            status_label.label = @"Папка: $(settings.download_folder)";
+        }
+        // При "Отмена" — ничего не делаем, настройки не меняются
     }
     
     private void on_download_finished(DownloadRow row, bool success, string message) {
