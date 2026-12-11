@@ -180,6 +180,7 @@ debuild -us -uc -b
 
 GNU General Public License v3.0
 Авторы
+GigaCode и Галантерейщик
 
     Ваше Имя email@example.com
 

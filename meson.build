@@ -18,3 +18,4 @@ conf.set('DATADIR', datadir)
 
 subdir('src')
 subdir('data')
+subdir('tests')
